@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas UI/UX — Responsive UI System di Figma</title>
+  <meta name="description" content="Tugas UI/UX Dasar: membangun Responsive UI System di Figma menggunakan Auto Layout, Components, Variants, Typography, Color, dan AI Design Audit." />
+  <style>
+    :root{
+      --bg:#0f172a;--panel:#172033;--line:#334155;--text:#f8fafc;--muted:#94a3b8;
+      --teal:#22c7b8;--coral:#ff6b5f;--yellow:#f7c948;--green:#34d399;--red:#fb7185;--blue:#60a5fa;
+      --shadow:0 18px 60px rgba(0,0,0,.28);--radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(34,199,184,.10),transparent 34%),radial-gradient(circle at top right,rgba(255,107,95,.08),transparent 30%),var(--bg);line-height:1.65}
+    a{color:inherit}.container{width:min(1180px,calc(100% - 32px));margin:auto}
+    .hero{padding:72px 0 48px;border-bottom:1px solid rgba(148,163,184,.16);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:40px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid rgba(34,199,184,.28);border-radius:999px;color:#bff8f0;background:rgba(34,199,184,.07);font-size:.83rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:.96;letter-spacing:-.055em;margin:22px 0 20px;max-width:900px}.accent{color:var(--teal)}.hero p{font-size:1.1rem;color:#cbd5e1;max-width:760px}
+    .hero-card{border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(15,23,42,.95));border:1px solid rgba(148,163,184,.16);padding:26px;box-shadow:var(--shadow)}
+    .hero-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.stat{background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.13);border-radius:18px;padding:18px}.stat strong{display:block;font-size:1.8rem;letter-spacing:-.04em;color:#fff}.stat span{color:var(--muted);font-size:.9rem}
+    nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(15px);background:rgba(15,23,42,.82);border-bottom:1px solid rgba(148,163,184,.12)}nav .container{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}nav a{text-decoration:none;color:#cbd5e1;font-size:.88rem;white-space:nowrap;padding:8px 12px;border-radius:999px}nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+    main{padding:46px 0 90px}section{margin:0 0 54px}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:20px}h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1;letter-spacing:-.045em;margin:0}h3{font-size:1.2rem;letter-spacing:-.025em;margin:0 0 10px}.muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid rgba(148,163,184,.15);background:linear-gradient(180deg,rgba(30,41,59,.82),rgba(23,32,51,.84));border-radius:var(--radius);padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.13)}
+    .tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;font-size:.76rem;font-weight:800;padding:6px 10px;margin-bottom:14px;letter-spacing:.05em;text-transform:uppercase}.tag.teal{background:rgba(34,199,184,.1);color:#a9f5ed}.tag.coral{background:rgba(255,107,95,.1);color:#ffc0ba}.tag.yellow{background:rgba(247,201,72,.1);color:#ffe69a}.tag.blue{background:rgba(96,165,250,.1);color:#bfdbfe}
+    .note{border-left:4px solid var(--yellow);padding:14px 16px;background:rgba(247,201,72,.07);border-radius:0 14px 14px 0;color:#f8eab2}.success{border-left-color:var(--green);background:rgba(52,211,153,.07);color:#c7f9e6}.danger{border-left-color:var(--red);background:rgba(251,113,133,.07);color:#ffd1da}
+    ul,ol{padding-left:1.25rem}li{margin:.38rem 0}.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.checklist li{position:relative;padding:10px 12px 10px 42px;background:rgba(255,255,255,.028);border:1px solid rgba(148,163,184,.1);border-radius:12px}.checklist li::before{content:"";position:absolute;left:13px;top:12px;width:18px;height:18px;border-radius:6px;border:2px solid #64748b;background:#0f172a}
+    .mock{border-radius:22px;border:1px solid rgba(148,163,184,.18);background:#e2e8f0;color:#0f172a;padding:16px;min-height:320px;overflow:hidden}.mock.mobile{width:min(100%,330px);margin:auto;border-radius:30px;padding:18px;background:#f8fafc}.mock .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{width:36px;height:36px;border-radius:12px;background:var(--teal)}.avatar{width:32px;height:32px;border-radius:50%;background:#cbd5e1}.m-title{width:72%;height:18px;border-radius:8px;background:#0f172a;margin:8px 0}.m-sub{width:54%;height:10px;border-radius:8px;background:#94a3b8;margin-bottom:18px}.product{display:flex;gap:14px;padding:12px;border-radius:16px;background:white;border:1px solid #e2e8f0;margin-top:12px}.product-img{width:74px;height:74px;border-radius:14px;background:#cbd5e1;flex:0 0 auto}.product-copy{flex:1}.line{height:10px;background:#cbd5e1;border-radius:999px;margin:7px 0}.line.dark{background:#334155}.line.sm{width:50%}.line.md{width:72%}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--teal);color:#062e2a;font-weight:800;margin-top:10px}
+    .diagram{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:22px;border-radius:20px;background:rgba(255,255,255,.025);border:1px dashed rgba(148,163,184,.25)}.node{padding:12px 16px;border-radius:14px;background:#172033;border:1px solid rgba(148,163,184,.16);font-weight:700}.arrow{color:var(--muted);font-size:1.2rem}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0a1020;color:#d7e4ff;border:1px solid rgba(148,163,184,.13);border-radius:16px;padding:18px;overflow:auto;white-space:pre;font-size:.9rem}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:rgba(255,255,255,.02);border:1px solid rgba(148,163,184,.12)}th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(148,163,184,.1);vertical-align:top}th{background:rgba(255,255,255,.035);font-size:.84rem;color:#cbd5e1}td{color:#dbe5f0}tr:last-child td{border-bottom:none}
+    .grade{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.badge{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#1e293b;border:1px solid rgba(148,163,184,.16)}.footer{border-top:1px solid rgba(148,163,184,.12);padding:30px 0 50px;color:#94a3b8;font-size:.9rem}
+    @media (max-width:860px){.hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}.hero{padding-top:46px}.section-head{display:block}table{display:block;overflow:auto}}
+    @media print{body{background:white;color:#111827}nav{display:none}.hero{padding-top:30px}.card,.hero-card{box-shadow:none;background:white;color:#111827;border-color:#cbd5e1}.muted,.hero p{color:#475569}.code{background:#f8fafc;color:#0f172a}.checklist li{background:white}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">UI/UX Dasar • Figma Assignment</span>
+      <h1>Responsive UI System<br><span class="accent">dengan Auto Layout</span></h1>
+      <p>Bangun sebuah interface responsif menggunakan <strong>Typography System, Color System, Components, Auto Layout, Variants</strong>, dan <strong>responsive behavior</strong>. Tugas ini menilai struktur desain, bukan cuma seberapa mengilap screenshot akhirnya.</p>
+      <div class="note success"><strong>Prinsip utama:</strong> UI harus tetap bekerja ketika teks berubah, konten bertambah, dan ukuran container di-resize.</div>
+    </div>
+    <aside class="hero-card">
+      <span class="tag teal">Ringkasan Tugas</span><h3>Yang harus dibuat</h3>
+      <div class="hero-stat">
+        <div class="stat"><strong>1</strong><span>UI Foundation</span></div><div class="stat"><strong>3+</strong><span>Components</span></div>
+        <div class="stat"><strong>2</strong><span>Responsive Screens</span></div><div class="stat"><strong>1</strong><span>AI Design Audit</span></div>
+      </div>
+      <p class="muted" style="margin-top:18px">Tools utama: <strong>Figma</strong>. AI boleh digunakan sebagai assistant, tetapi keputusan akhir harus dijelaskan.</p>
+    </aside>
+  </div>
+</header>
+<nav><div class="container"><a href="#brief">Brief</a><a href="#foundation">Foundation</a><a href="#components">Components</a><a href="#screens">Screens</a><a href="#stress">Stress Test</a><a href="#ai">AI Audit</a><a href="#checklist">Checklist</a><a href="#rubrik">Rubrik</a><a href="#submit">Submit</a><a href="#panduan-lengkap">Panduan Lengkap</a></div></nav>
+<main class="container">
+<section id="brief">
+  <div class="section-head"><div><span class="tag coral">01 • Project Brief</span><h2>Buat UI sebagai sistem, bukan gambar.</h2></div><p class="muted">Individual assignment</p></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Pilih satu konteks</h3><ul><li>E-commerce</li><li>Food ordering</li><li>Booking</li><li>Campus app</li><li>Event</li><li>Healthcare</li><li>Productivity</li><li>Finance</li><li>Travel</li></ul></div>
+    <div class="card"><h3>Minimum output</h3><ul><li>Typography system</li><li>Color system</li><li>Button component</li><li>Input component</li><li>Card component</li><li>Mobile screen</li><li>Desktop screen</li><li>Component playground / stress test</li><li>AI design audit</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:18px"><strong>Jangan gunakan Lorem Ipsum sebagai konten utama.</strong> Gunakan contoh konten yang realistis agar component benar-benar diuji.</div>
+</section>
+
+<section id="foundation">
+  <div class="section-head"><div><span class="tag teal">02 • UI Foundation</span><h2>Typography + Color.</h2></div></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Typography minimum</h3><table><thead><tr><th>Style</th><th>Contoh</th></tr></thead><tbody><tr><td>H1</td><td>32 / 40 • Bold</td></tr><tr><td>H2</td><td>24 / 32 • Semibold</td></tr><tr><td>H3</td><td>20 / 28 • Semibold</td></tr><tr><td>Body</td><td>16 / 24 • Regular</td></tr><tr><td>Body Small</td><td>14 / 20 • Regular</td></tr><tr><td>Label</td><td>14 / 20 • Medium</td></tr><tr><td>Caption</td><td>12 / 16 • Regular</td></tr></tbody></table></div>
+    <div class="card"><h3>Color minimum</h3><table><thead><tr><th>Semantic Role</th><th>Fungsi</th></tr></thead><tbody><tr><td>Primary</td><td>CTA / brand action</td></tr><tr><td>Text Primary</td><td>Konten utama</td></tr><tr><td>Text Secondary</td><td>Metadata</td></tr><tr><td>Surface</td><td>Background utama</td></tr><tr><td>Surface Secondary</td><td>Card / muted area</td></tr><tr><td>Border</td><td>Divider / outline</td></tr><tr><td>Success</td><td>Status sukses</td></tr><tr><td>Warning</td><td>Peringatan</td></tr><tr><td>Error</td><td>Error / destructive state</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="section-head"><div><span class="tag yellow">03 • Components</span><h2>Buat reusable, bukan copy-paste.</h2></div></div>
+  <div class="grid grid-3">
+    <div class="card"><span class="tag teal">Button</span><h3>Minimum properties</h3><ul><li>Type: Primary / Secondary</li><li>State: Default / Hover / Disabled</li><li>Size: Small / Medium / Large</li><li>Icon: On / Off</li></ul><div class="btn">Continue to Payment</div></div>
+    <div class="card"><span class="tag coral">Input</span><h3>Minimum states</h3><ul><li>Default</li><li>Focus</li><li>Filled</li><li>Error</li><li>Disabled</li></ul><div style="margin-top:18px"><label style="display:block;font-size:.82rem;color:#cbd5e1;margin-bottom:6px">Email</label><div style="background:#0f172a;border:1px solid #64748b;padding:12px 14px;border-radius:12px">student@campus.ac.id</div></div></div>
+    <div class="card"><span class="tag blue">Card</span><h3>Gunakan nested Auto Layout</h3><div class="code">Card
+├── Image
+├── Content
+│   ├── Title
+│   ├── Description
+│   └── Metadata
+└── Action</div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Contoh perilaku yang benar</h3><div class="diagram"><span class="node">Button label: Buy</span><span class="arrow">→</span><span class="node">Continue to Checkout</span><span class="arrow">→</span><span class="node" style="border-color:rgba(52,211,153,.35)">Button ikut membesar ✓</span></div><p class="muted">Gunakan <strong>Hug Contents</strong> pada button agar ukuran mengikuti label. Jangan memberi fixed width kalau tidak ada alasan.</p></div>
+</section>
+
+<section id="screens">
+  <div class="section-head"><div><span class="tag coral">04 • Responsive Screens</span><h2>Mobile dan desktop harus beradaptasi.</h2></div></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Contoh Mobile • 390 × 844</h3><div class="mock mobile"><div class="m-head"><div class="logo"></div><div class="avatar"></div></div><div class="m-title"></div><div class="m-sub"></div><div class="product"><div class="product-img"></div><div class="product-copy"><div class="line dark md"></div><div class="line sm"></div><div class="line md"></div><div class="btn" style="min-height:36px;font-size:.78rem">Add to cart</div></div></div><div class="product"><div class="product-img"></div><div class="product-copy"><div class="line dark"></div><div class="line md"></div><div class="line sm"></div></div></div></div></div>
+    <div class="card"><h3>Contoh Desktop • 1440 × 1024</h3><div class="mock"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo"></div><div style="display:flex;gap:10px"><div class="line dark" style="width:70px"></div><div class="line dark" style="width:70px"></div><div class="avatar"></div></div></div><div style="margin:30px 0 18px"><div class="m-title" style="width:38%"></div><div class="m-sub" style="width:26%"></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"><div class="product" style="display:block"><div class="product-img" style="width:100%;height:110px"></div><div class="line dark"></div><div class="line md"></div></div><div class="product" style="display:block"><div class="product-img" style="width:100%;height:110px"></div><div class="line dark"></div><div class="line md"></div></div><div class="product" style="display:block"><div class="product-img" style="width:100%;height:110px"></div><div class="line dark"></div><div class="line md"></div></div></div></div></div>
+  </div>
+  <div class="note danger" style="margin-top:18px"><strong>Desktop bukan mobile yang diperbesar.</strong> Perhatikan perubahan layout, jumlah kolom, alignment, ruang kosong, dan hierarchy.</div>
+</section>
+
+<section id="stress">
+  <div class="section-head"><div><span class="tag yellow">05 • Stress Test</span><h2>Buktikan UI tidak rapuh.</h2></div></div>
+  <div class="grid grid-2"><div class="card"><h3>Test konten</h3><ul class="checklist"><li>Button: “Buy” → “Continue to Checkout”</li><li>Card title pendek → sangat panjang</li><li>Description 1 baris → 4 baris</li><li>1 card → banyak card</li></ul></div><div class="card"><h3>Test ukuran</h3><ul class="checklist"><li>Parent width 390 px</li><li>Parent width 320 px</li><li>Parent width 768 px</li><li>Pastikan tidak overlap / terpotong</li></ul></div></div>
+  <div class="card" style="margin-top:18px"><h3>Wajib menggunakan tiga resizing behavior</h3><div class="grid grid-3"><div><span class="tag teal">Hug Contents</span><p>Contoh: button mengikuti panjang label.</p></div><div><span class="tag coral">Fill Container</span><p>Contoh: input mengikuti lebar parent.</p></div><div><span class="tag yellow">Fixed</span><p>Contoh: icon 24 × 24 px.</p></div></div></div>
+</section>
+
+<section id="ai">
+  <div class="section-head"><div><span class="tag blue">06 • AI Design Audit</span><h2>AI boleh membantu. Keputusan tetap milikmu.</h2></div></div>
+  <div class="grid grid-2"><div class="card"><h3>AI boleh digunakan untuk</h3><ul><li>Menghasilkan alternatif layout</li><li>Memberi kritik visual / UX</li><li>Mencari edge cases</li><li>Menyarankan responsive behavior</li><li>Mengevaluasi component architecture</li></ul></div><div class="card"><h3>Yang harus kamu dokumentasikan</h3><ul><li>AI Suggested</li><li>I Accepted</li><li>I Rejected</li><li>Why?</li></ul></div></div>
+  <div class="card" style="margin-top:18px"><h3>Contoh AI Log</h3><table><thead><tr><th>AI Suggestion</th><th>Decision</th><th>Reason</th></tr></thead><tbody><tr><td>Card menggunakan fixed height</td><td>Reject</td><td>Konten dapat memiliki panjang berbeda.</td></tr><tr><td>Button menggunakan Hug Contents</td><td>Accept</td><td>Label dapat berubah tanpa merusak layout.</td></tr><tr><td>Desktop menggunakan 4 columns</td><td>Modify</td><td>3 columns memberi lebar card yang lebih nyaman.</td></tr><tr><td>Semua card harus sama tinggi</td><td>Reject</td><td>Menghasilkan whitespace berlebihan.</td></tr></tbody></table></div>
+</section>
+
+<section id="checklist">
+  <div class="section-head"><div><span class="tag teal">07 • Checklist</span><h2>Checklist sebelum submit.</h2></div></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>File Organization</h3><ul class="checklist"><li>Nama file jelas</li><li>Page terorganisir</li><li>Frame diberi nama</li><li>Layer penting diberi nama</li><li>Tidak ada “Frame 234” berserakan</li></ul></div>
+    <div class="card"><h3>Typography & Color</h3><ul class="checklist"><li>Menggunakan Text Styles</li><li>Hierarchy jelas</li><li>Color roles konsisten</li><li>Contrast nyaman</li><li>Tidak ada random hex tanpa alasan</li></ul></div>
+    <div class="card"><h3>Auto Layout</h3><ul class="checklist"><li>Direction benar</li><li>Padding konsisten</li><li>Gap konsisten</li><li>Alignment sesuai</li><li>Parent resize tidak menghancurkan child</li></ul></div>
+    <div class="card"><h3>Components</h3><ul class="checklist"><li>Button component</li><li>Input component</li><li>Card component</li><li>Menggunakan instance</li><li>Variants diberi nama jelas</li></ul></div>
+    <div class="card"><h3>Responsive</h3><ul class="checklist"><li>Mobile selesai</li><li>Desktop selesai</li><li>Hierarchy konsisten</li><li>Tidak overlap</li><li>Tidak ada text terpotong</li></ul></div>
+    <div class="card"><h3>Stress Test</h3><ul class="checklist"><li>Long button label</li><li>Long card title</li><li>Long description</li><li>Resize parent</li><li>Component tetap stabil</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><span class="tag yellow">08 • Struktur File</span><h2>Contoh struktur Figma.</h2></div></div>
+  <div class="code">00 — Cover
+
+01 — Foundation
+    ├── Typography
+    ├── Color
+    └── Spacing
+
+02 — Components
+    ├── Button
+    ├── Input
+    └── Card
+
+03 — Playground
+    ├── Button Test
+    ├── Long Content Test
+    └── Resize Test
+
+04 — Mobile
+
+05 — Desktop
+
+06 — AI Audit</div>
+</section>
+
+<section id="rubrik">
+  <div class="section-head"><div><span class="tag coral">09 • Rubrik Penilaian</span><h2>Yang dinilai.</h2></div></div>
+  <table><thead><tr><th>Aspek</th><th>Bobot</th><th>Fokus penilaian</th></tr></thead><tbody><tr><td>Auto Layout Structure</td><td>25%</td><td>Hierarchy, padding, gap, nested layout, resizing.</td></tr><tr><td>Responsive Behavior</td><td>20%</td><td>Adaptasi mobile–desktop dan perubahan container.</td></tr><tr><td>Components & Variants</td><td>20%</td><td>Reusable, konsisten, state dan properties.</td></tr><tr><td>Typography & Color</td><td>10%</td><td>Konsistensi visual foundation.</td></tr><tr><td>File Organization</td><td>10%</td><td>Page, frame, naming, component organization.</td></tr><tr><td>Visual Hierarchy</td><td>10%</td><td>Kejelasan informasi dan usability.</td></tr><tr><td>AI Critique & Reasoning</td><td>5%</td><td>Kemampuan menerima/menolak rekomendasi AI.</td></tr></tbody></table>
+  <div class="grid grid-2" style="margin-top:18px"><div class="card"><div class="grade"><span class="badge">A</span><div><strong>Excellent</strong><br><span class="muted">Auto Layout rapi, resizing bekerja, component reusable, mampu menjelaskan keputusan.</span></div></div><div class="grade"><span class="badge">B</span><div><strong>Good</strong><br><span class="muted">Mayoritas struktur benar, ada masalah resizing kecil.</span></div></div><div class="grade"><span class="badge">C</span><div><strong>Basic</strong><br><span class="muted">Visual selesai, tetapi terlalu banyak fixed size dan component belum fleksibel.</span></div></div></div><div class="card"><div class="grade"><span class="badge">D</span><div><strong>Needs Work</strong><br><span class="muted">Mayoritas layout manual dan copy-paste.</span></div></div><div class="grade"><span class="badge">E</span><div><strong>Not Acceptable</strong><br><span class="muted">UI hanya berupa screenshot cantik tanpa system, component, dan responsive behavior.</span></div></div><div class="note danger" style="margin-top:18px">Kalau semua elemen di-position manual satu per satu, tugas ini belum memenuhi tujuan pembelajaran.</div></div></div>
+</section>
+
+<section id="submit">
+  <div class="section-head"><div><span class="tag teal">10 • Submission</span><h2>Yang dikumpulkan.</h2></div></div>
+  <div class="grid grid-3"><div class="card"><h3>1. Link Figma</h3><p>Permission:</p><div class="code">Anyone with the link can view</div></div><div class="card"><h3>2. Screenshots</h3><ul><li>Foundation</li><li>Components</li><li>Mobile</li><li>Desktop</li><li>Stress Test</li></ul></div><div class="card"><h3>3. AI Audit</h3><p>Maksimal satu halaman yang menjelaskan rekomendasi AI, keputusan mahasiswa, dan alasannya.</p></div></div>
+  <div class="note success" style="margin-top:18px"><strong>Final reminder:</strong> desain yang bagus harus tetap bekerja ketika konten berubah. Kalau perubahan satu kalimat membuat seluruh frame ambruk, itu belum responsive system.</div>
+</section>
+</main>
+
+<style>
+  .guide-extra{margin:0 0 54px}
+  .guide-extra .step{padding:18px;border:1px solid rgba(148,163,184,.15);background:rgba(30,41,59,.55);border-radius:16px;margin:12px 0}
+  .guide-extra .step strong{color:#a9f5ed}
+  .guide-extra .mini{font-size:.92rem;color:#cbd5e1}
+  .guide-extra .pill{display:inline-block;padding:4px 9px;border-radius:8px;background:rgba(34,199,184,.12);color:#a9f5ed;font-size:.78rem;font-weight:700}
+  .guide-extra .code{white-space:pre-wrap;line-height:1.7}
+  .guide-extra .mock-shop{background:#f8fafc;color:#0f172a;border-radius:18px;padding:18px}
+  .guide-extra .mock-shop .shop-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .guide-extra .shop-logo{font-weight:900;color:#0f766e;font-size:1.1rem}
+  .guide-extra .shop-nav{display:flex;gap:14px;color:#475569;font-size:.82rem}
+  .guide-extra .shop-hero{background:#dff5f1;border-radius:14px;padding:20px;margin:18px 0}
+  .guide-extra .shop-hero h3{color:#134e4a;margin:0 0 8px}
+  .guide-extra .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .guide-extra .shop-item{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:10px}
+  .guide-extra .shop-photo{height:82px;background:#cbd5e1;border-radius:9px;margin-bottom:9px}
+  .guide-extra .shop-price{font-weight:800;color:#0f766e}
+  @media(max-width:650px){.guide-extra .shop-nav{display:none}.guide-extra .shop-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<section class="guide-extra" id="panduan-lengkap">
+  <div class="section-head"><div><span class="tag teal">11 • Panduan Praktik Lengkap</span><h2>Mulai dari file kosong sampai siap dikumpulkan.</h2></div></div>
+  <div class="note success"><strong>Contoh proyek yang digunakan:</strong> aplikasi e-commerce sederhana bernama BelanjaKita. Kamu boleh mengganti nama dan produk, tetapi pertahankan semua komponen wajib dari brief tugas.</div>
+
+  <div class="card">
+    <h3>A. Siapkan file Figma</h3>
+    <div class="step"><strong>1. Buat file baru.</strong><p class="mini">Buka Figma → pilih New design file. Klik nama file di bagian atas, lalu ubah menjadi <b>Responsive UI System — BelanjaKita</b>.</p></div>
+    <div class="step"><strong>2. Buat halaman (Pages).</strong><p class="mini">Di panel kiri, buat halaman dengan urutan berikut. Klik tanda + di bagian Pages untuk menambah halaman.</p><div class="code">00 — Cover
+01 — Foundation
+02 — Components
+03 — Playground
+04 — Mobile
+05 — Desktop
+06 — AI Audit</div></div>
+    <div class="step"><strong>3. Buat frame.</strong><p class="mini">Tekan F (Frame), lalu pilih ukuran Desktop 1440 × 1024. Untuk layar mobile, buat frame 390 × 844. Beri nama frame dengan jelas, misalnya <b>Desktop — Home</b> dan <b>Mobile — Home</b>.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>B. Bangun UI Foundation</h3>
+    <div class="step"><strong>1. Typography.</strong><p class="mini">Pilih font yang mudah dibaca, misalnya Inter. Buat Text Styles melalui panel kanan pada bagian Text Styles. Gunakan ukuran minimum sesuai brief:</p>
+      <table><thead><tr><th>Nama style</th><th>Ukuran / line height</th><th>Weight</th></tr></thead><tbody>
+      <tr><td>H1</td><td>32 / 40</td><td>Bold</td></tr><tr><td>H2</td><td>24 / 32</td><td>Semibold</td></tr><tr><td>H3</td><td>20 / 28</td><td>Semibold</td></tr><tr><td>Body</td><td>16 / 24</td><td>Regular</td></tr><tr><td>Body Small</td><td>14 / 20</td><td>Regular</td></tr><tr><td>Label</td><td>14 / 20</td><td>Medium</td></tr><tr><td>Caption</td><td>12 / 16</td><td>Regular</td></tr></tbody></table>
+      <p class="mini">Cara membuat style: pilih layer teks → atur font, ukuran, weight, line height → buka menu Text Style (ikon empat titik) → klik + → beri nama sesuai tabel.</p>
+    </div>
+    <div class="step"><strong>2. Color System.</strong><p class="mini">Buat kotak warna, lalu simpan setiap warna sebagai Color Style. Contoh palet e-commerce berikut bisa dipakai sebagai titik awal:</p>
+      <table><thead><tr><th>Role</th><th>Contoh HEX</th><th>Penggunaan</th></tr></thead><tbody>
+      <tr><td>Primary</td><td>#0F766E</td><td>Tombol utama dan link penting</td></tr><tr><td>Text Primary</td><td>#172033</td><td>Judul dan teks utama</td></tr><tr><td>Text Secondary</td><td>#64748B</td><td>Deskripsi dan metadata</td></tr><tr><td>Surface</td><td>#FFFFFF</td><td>Latar halaman</td></tr><tr><td>Surface Secondary</td><td>#F1F5F9</td><td>Area kartu</td></tr><tr><td>Border</td><td>#E2E8F0</td><td>Garis pembatas</td></tr><tr><td>Success</td><td>#15803D</td><td>Status berhasil</td></tr><tr><td>Warning</td><td>#D97706</td><td>Peringatan</td></tr><tr><td>Error</td><td>#DC2626</td><td>Pesan kesalahan</td></tr></tbody></table>
+      <p class="mini">Simpan warna melalui Fill → Style → ikon +. Namai berdasarkan peran, bukan sekadar “Hijau 1”.</p>
+    </div>
+    <div class="step"><strong>3. Spacing system.</strong><p class="mini">Gunakan skala konsisten, misalnya 4, 8, 12, 16, 24, 32, dan 48 px. Pilih jarak berdasarkan kebutuhan, jangan mengatur setiap elemen secara acak.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>C. Membuat Auto Layout — langkah klik demi klik</h3>
+    <div class="step"><strong>1. Buat tombol.</strong><p class="mini">Tekan T dan ketik “Tambah ke Keranjang”. Pilih layer teks, tekan Shift + A untuk menambahkan Auto Layout. Pada panel kanan atur Direction horizontal, padding kiri/kanan 16 px, atas/bawah 12 px, gap 8 px, radius 10 px, dan Fill Primary.</p></div>
+    <div class="step"><strong>2. Atur resizing tombol.</strong><p class="mini">Pilih frame tombol. Atur Width menjadi <b>Hug contents</b> agar tombol mengikuti panjang tulisan. Tinggi juga dapat memakai Hug contents dengan padding yang sesuai.</p></div>
+    <div class="step"><strong>3. Buat input.</strong><p class="mini">Buat frame dengan Shift + A. Atur arah horizontal, padding 12–16 px, tinggi sekitar 48 px, border 1 px, radius 10 px. Masukkan teks placeholder “Cari produk”. Untuk input yang memenuhi parent, atur Width menjadi <b>Fill container</b> ketika berada di dalam Auto Layout parent.</p></div>
+    <div class="step"><strong>4. Buat card produk.</strong><p class="mini">Buat frame utama → Shift + A → Direction Vertical. Masukkan rectangle gambar, nama produk, harga, keterangan singkat, dan tombol. Beri gap 8–12 px dan padding 12 px. Gunakan Hug contents untuk tinggi card agar konten panjang tidak terpotong.</p></div>
+    <div class="step"><strong>5. Pahami tiga resizing behavior.</strong>
+      <table><thead><tr><th>Pengaturan</th><th>Arti</th><th>Contoh</th></tr></thead><tbody>
+      <tr><td>Hug contents</td><td>Ukuran mengikuti isi</td><td>Tombol mengikuti panjang label</td></tr>
+      <tr><td>Fill container</td><td>Mengisi ruang parent yang tersedia</td><td>Input memenuhi lebar kolom</td></tr>
+      <tr><td>Fixed</td><td>Ukuran tetap</td><td>Ikon 24 × 24 px</td></tr></tbody></table>
+    </div>
+    <div class="note">Jika pilihan Fill container tidak muncul, biasanya elemen belum berada di dalam parent yang menggunakan Auto Layout atau konteks resizing-nya belum sesuai.</div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>D. Components dan Variants</h3>
+    <div class="step"><strong>1. Jadikan tombol sebagai component.</strong><p class="mini">Pilih frame tombol → klik kanan → Create component (atau gunakan shortcut yang tersedia di Figma). Beri nama <b>Button / Primary</b>. Gunakan instance dari Assets saat membutuhkan tombol lain.</p></div>
+    <div class="step"><strong>2. Buat variants tombol.</strong><p class="mini">Duplikat component untuk membuat variasi. Pilih component terkait → Combine as variants. Atur property seperti Type = Primary/Secondary dan State = Default/Disabled. Ubah tampilan setiap variant agar perbedaannya terlihat jelas.</p></div>
+    <div class="step"><strong>3. Buat component input.</strong><p class="mini">Siapkan variasi Default, Focus, Filled, Error, dan Disabled. Dokumentasikan perubahan border, warna label, dan helper text pada setiap state.</p></div>
+    <div class="step"><strong>4. Buat component card.</strong><p class="mini">Jadikan card produk sebagai component. Gunakan nested Auto Layout untuk gambar, content, metadata, dan action. Hindari fixed height jika teks produk bisa berbeda panjang.</p></div>
+    <div class="step"><strong>5. Rapikan penamaan.</strong><div class="code">Button
+  Type: Primary / Secondary
+  State: Default / Disabled
+  Size: Small / Medium / Large
+
+Input
+  State: Default / Focus / Filled / Error / Disabled
+
+Card
+  Type: Product</div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>E. Contoh rancangan E-commerce</h3>
+    <p class="mini">Gunakan contoh ini sebagai acuan isi dan hierarki. Buat ulang menggunakan layer, Auto Layout, dan components di Figma; jangan hanya menempelkan screenshot.</p>
+    <div class="mock-shop">
+      <div class="shop-top"><div class="shop-logo">BelanjaKita</div><div class="shop-nav"><span>Beranda</span><span>Produk</span><span>Promo</span></div><div>♡　🛒</div></div>
+      <div class="shop-hero"><span class="pill">PROMO MINGGU INI</span><h3>Temukan kebutuhan harianmu</h3><p>Produk pilihan dengan harga bersahabat.</p><b>Belanja sekarang →</b></div>
+      <h3 style="color:#172033">Produk pilihan</h3>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="shop-photo"></div><b>Headphone Wireless</b><p class="shop-price">Rp149.000</p><small>Elektronik</small></div>
+        <div class="shop-item"><div class="shop-photo"></div><b>Tas Kasual</b><p class="shop-price">Rp89.000</p><small>Aksesori</small></div>
+        <div class="shop-item"><div class="shop-photo"></div><b>Botol Minum</b><p class="shop-price">Rp39.000</p><small>Perlengkapan</small></div>
+      </div>
+    </div>
+    <div class="step"><strong>Mobile screen — 390 × 844.</strong><p class="mini">Gunakan satu kolom. Susun header, search input, banner promo, kategori, lalu daftar produk. Navigasi dapat dibuat lebih ringkas. Pastikan tombol mudah dijangkau dan teks tidak terpotong.</p></div>
+    <div class="step"><strong>Desktop screen — 1440 × 1024.</strong><p class="mini">Gunakan header horizontal, konten dengan batas lebar yang nyaman, dan grid produk 3 kolom atau lebih jika ruang cukup. Banner dapat menggunakan dua kolom. Jangan sekadar memperbesar frame mobile.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>F. Playground dan Stress Test</h3>
+    <div class="step"><strong>1. Uji label tombol.</strong><p class="mini">Bandingkan “Beli” dengan “Lanjutkan ke Pembayaran”. Tombol harus menyesuaikan lebar teks jika menggunakan Hug contents.</p></div>
+    <div class="step"><strong>2. Uji judul dan deskripsi.</strong><p class="mini">Ubah judul produk menjadi kalimat panjang dan deskripsi menjadi empat baris. Pastikan tinggi card mengikuti isi dan elemen lain tidak bertabrakan.</p></div>
+    <div class="step"><strong>3. Uji lebar parent.</strong><p class="mini">Coba lebar 390 px, 320 px, dan 768 px. Periksa apakah komponen tetap berada di dalam parent, teks terbaca, dan tidak ada elemen yang saling menimpa.</p></div>
+    <div class="step"><strong>4. Dokumentasikan hasil.</strong><p class="mini">Ambil screenshot sebelum dan sesudah perubahan konten/ukuran. Letakkan di halaman 03 — Playground dengan label yang jelas.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>G. AI Design Audit — contoh dokumentasi</h3>
+    <p class="mini">Minta AI mengkritik screenshot atau deskripsi desainmu. Jangan menerima semua saran otomatis; tulis alasan keputusanmu sendiri.</p>
+    <table><thead><tr><th>AI Suggested</th><th>Keputusan</th><th>Alasan mahasiswa</th></tr></thead><tbody>
+    <tr><td>Card diberi fixed height</td><td>Reject</td><td>Judul dan deskripsi produk bisa berbeda panjang.</td></tr>
+    <tr><td>Button memakai Hug contents</td><td>Accept</td><td>Label tombol dapat berubah tanpa memotong teks.</td></tr>
+    <tr><td>Desktop memakai 4 kolom</td><td>Modify</td><td>Saya memilih 3 kolom agar lebar informasi produk tetap nyaman.</td></tr>
+    <tr><td>Input memenuhi lebar parent</td><td>Accept</td><td>Lebar input perlu menyesuaikan ruang yang tersedia.</td></tr></tbody></table>
+    <div class="note">Ganti contoh di atas dengan hasil audit desainmu sendiri. Jangan mengaku telah melakukan audit jika belum dilakukan.</div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>H. Pemeriksaan akhir sebelum dikumpulkan</h3>
+    <ul class="checklist">
+      <li>Semua 7 halaman Figma sudah dibuat dan diberi nama.</li>
+      <li>Typography dan Color Styles sudah disimpan.</li>
+      <li>Button, Input, dan Card sudah menjadi components.</li>
+      <li>Variants dan states utama sudah dibuat.</li>
+      <li>Auto Layout digunakan pada komponen dan susunan layar.</li>
+      <li>Hug contents, Fill container, dan Fixed sudah diterapkan sesuai fungsi.</li>
+      <li>Mobile 390 × 844 dan Desktop 1440 × 1024 sudah selesai.</li>
+      <li>Stress test pada konten panjang dan ukuran berbeda sudah dilakukan.</li>
+      <li>AI Audit berisi saran, keputusan, dan alasan yang benar-benar kamu evaluasi.</li>
+      <li>Nama layer dan frame rapi, serta link Figma dapat dibuka untuk melihat.</li>
+      <li>Screenshot Foundation, Components, Mobile, Desktop, dan Stress Test sudah disiapkan.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">UI/UX Dasar • Responsive UI System Assignment • Figma</div></footer>
+</body>
+</html>
